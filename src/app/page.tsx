@@ -1,66 +1,70 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import { Hero } from "@/components/sections/Hero";
+import { Features } from "@/components/sections/Features";
+import { BeforeAfter } from "@/components/sections/BeforeAfter";
+import { Emotional } from "@/components/sections/Emotional";
+import { Services } from "@/components/sections/Services";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { FAQ } from "@/components/sections/FAQ";
+import { Footer } from "@/components/sections/Footer";
+import { WhatsAppCTA } from "@/components/ui/WhatsAppCTA";
+import { motion, useScroll, useSpring } from "framer-motion";
 
 export default function Home() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <main>
+      {/* Reading progress bar */}
+      <motion.div
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "4px",
+          backgroundColor: "var(--secondary)",
+          transformOrigin: "0%",
+          zIndex: 2000,
+          scaleX
+        }}
+      />
+
+      <Hero />
+      <Features />
+      <BeforeAfter />
+      <Emotional />
+      <Services />
+      <Testimonials />
+      <FAQ />
+      
+      {/* Final CTA Section */}
+      <section className="section-padding text-center" style={{ backgroundColor: "var(--gray-50)" }}>
+        <div className="container">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <h2 style={{ fontSize: "3rem", marginBottom: "24px" }}>¿Listo para tu nueva sonrisa?</h2>
+            <p style={{ fontSize: "1.2rem", color: "var(--text-muted)", marginBottom: "40px", maxWidth: "700px", margin: "0 auto" }}>
+              Hablá con nuestro equipo y agendá tu valoración por WhatsApp hoy mismo. Estamos en Montevideo para cuidarte.
+            </p>
+            <WhatsAppCTA />
+          </motion.div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <Footer />
+      
+      {/* Global WhatsApp sticky button is already in WhatsAppCTA but we can place it here too if needed. 
+          Actually, let's make sure it's always visible after scroll. */}
+    </main>
   );
 }
